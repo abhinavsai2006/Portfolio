@@ -1,0 +1,241 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import '../styles/animations.css';
+
+/* Enhanced visual styling */
+
+:root {
+  --primary-glow: conic-gradient(
+    from 180deg at 50% 50%,
+    rgba(132, 61, 255, 0.3) 0deg,
+    rgba(233, 179, 45, 0.3) 55deg,
+    rgba(88, 142, 116, 0.3) 120deg,
+    rgba(159, 117, 255, 0.3) 160deg,
+    transparent 360deg
+  );
+  --secondary-glow: radial-gradient(
+    rgba(132, 61, 255, 0.25),
+    rgba(75, 0, 130, 0.15)
+  );
+}
+
+html {
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  position: relative;
+  background: linear-gradient(135deg, 
+    rgba(132, 61, 255, 0.15) 0%,
+    rgba(88, 142, 116, 0.12) 50%,
+    rgba(233, 179, 45, 0.15) 100%
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  overflow-x: hidden;
+}
+
+/* Dynamic background effects */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: var(--primary-glow);
+  filter: blur(75px);
+  transform: translateZ(0);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: 
+    radial-gradient(circle at 15% 15%, rgba(132, 61, 255, 0.15) 0%, transparent 45%),
+    radial-gradient(circle at 85% 25%, rgba(88, 142, 116, 0.15) 0%, transparent 45%),
+    radial-gradient(circle at 75% 85%, rgba(233, 179, 45, 0.15) 0%, transparent 45%),
+    radial-gradient(circle at 25% 75%, rgba(159, 117, 255, 0.15) 0%, transparent 45%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* Advanced glass card effect */
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 
+    0 4px 30px rgba(0, 0, 0, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.15),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.glass-card:hover::before {
+  opacity: 1;
+}
+
+.dark .glass-card {
+  background-color: rgba(26, 22, 37, 0.15);
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Enhanced text styling */
+.heading-text {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  position: relative;
+  display: inline-block;
+}
+
+.heading-text::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(to right,
+    rgba(132, 61, 255, 1),
+    rgba(233, 179, 45, 1)
+  );
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s ease;
+}
+
+.heading-text:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.body-text {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  line-height: 1.625;
+  letter-spacing: 0.025em;
+}
+
+/* Stunning gradient text effect */
+.gradient-text {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(to right,
+    rgba(132, 61, 255, 1),
+    rgba(233, 179, 45, 1)
+  );
+  position: relative;
+  display: inline-block;
+}
+
+.gradient-text.animate {
+  animation: gradientShift 5s ease infinite;
+  background-size: 200% auto;
+}
+
+/* Beautiful border effects */
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  background: linear-gradient(to right, 
+    rgba(132, 61, 255, 0.8),
+    rgba(233, 179, 45, 0.8),
+    rgba(88, 142, 116, 0.8),
+    rgba(132, 61, 255, 0.8)
+  );
+  background-size: 300% 100%;
+  border-radius: inherit;
+  animation: gradientShift 5s ease infinite;
+}
+
+/* Hover effects */
+.hover-lift {
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), 
+    box-shadow 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-7px) scale(1.02);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.1),
+    0 0 15px rgba(132, 61, 255, 0.2);
+}
+
+.hover-glow {
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 20px rgba(132, 61, 255, 0.4);
+}
+
+/* Reveal on scroll effects */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Blur-up image loading */
+.blur-up {
+  filter: blur(20px);
+  transition: filter 0.8s ease-in-out;
+}
+
+.blur-up.loaded {
+  filter: blur(0px);
+}
+
+/* Dark mode enhancements */
+.dark .glass-card {
+  box-shadow: 
+    0 4px 30px rgba(0, 0, 0, 0.2),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.dark .glass-card:hover {
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 0 15px rgba(132, 61, 255, 0.3);
+}

@@ -1,0 +1,25 @@
+@import "./animations.css";
+@import "./cursor.css";
+
+/* Tailwind base + custom CSS */
+
+body {
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  background: none;
+}
+
+.container {
+  max-width: 1200px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c7d2fe;
+  border-radius: 8px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
