@@ -128,15 +128,15 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 1 }}
         >
           <Magnetic>
-            <button className="px-8 py-4 bg-primary-500 hover:bg-primary-600 text-white font-medium rounded-full shadow-lg hover-lift hover-glow transition-all duration-300 gradient-border">
+            <a href="#projects" className="px-8 py-4 bg-primary-500 hover:bg-primary-600 text-white font-medium rounded-full shadow-lg hover-lift hover-glow transition-all duration-300 gradient-border focus:outline-none focus:ring-2 focus:ring-primary-500/50">
               View My Work
-            </button>
+            </a>
           </Magnetic>
 
           <Magnetic>
-            <button className="px-8 py-4 border border-gray-300 dark:border-gray-700 hover:border-primary-500 dark:hover:border-primary-500 font-medium rounded-full hover-lift transition-all duration-300">
+            <a href="#contact" className="px-8 py-4 border border-gray-300 dark:border-gray-700 hover:border-primary-500 dark:hover:border-primary-500 font-medium rounded-full hover-lift transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary-500/50">
               Contact Me
-            </button>
+            </a>
           </Magnetic>
         </motion.div>
       </motion.div>

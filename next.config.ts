@@ -1,20 +1,18 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  experimental: {
-  },
+  experimental: {},
   webpack: (config) => {
     config.resolve.alias = {
       ...config.resolve.alias,
-      lightningcss: false, // Disable lightningcss resolution
+      lightningcss: false,
     };
     return config;
   },
   output: 'export',
+  images: {
+    unoptimized: true,
+  },
 };
 
 export default nextConfig;
-
-module.exports = {
-  output: 'export',
-}
